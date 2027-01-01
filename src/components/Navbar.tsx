@@ -2,6 +2,13 @@ import { motion } from 'motion/react';
 import { Menu, X, Hexagon } from 'lucide-react';
 import { useState } from 'react';
 
+const NAV_ITEMS = [
+  { label: 'Artifacts', href: '#artifacts' },
+  { label: 'Nexus Feed', href: '#nexus-feed' },
+  { label: 'Core', href: '#core' },
+  { label: 'Connect', href: '#connect' },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -20,16 +27,16 @@ export default function Navbar() {
         </motion.div>
 
         <div className="hidden md:flex items-center gap-8">
-          {['Artifacts', 'Nexus Feed', 'Core', 'Connect'].map((item, i) => (
+          {NAV_ITEMS.map((item, i) => (
             <motion.a
-              key={item}
-              href={`#${item.toLowerCase().replace(' ', '-')}`}
+              key={item.href}
+              href={item.href}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               className="text-sm font-medium text-white/50 hover:text-nexus-cyan transition-colors"
             >
-              {item}
+              {item.label}
             </motion.a>
           ))}
           <motion.button
@@ -41,7 +48,12 @@ export default function Navbar() {
           </motion.button>
         </div>
 
-        <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
+        <button
+          className="md:hidden text-white"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        >
           {isOpen ? <X /> : <Menu />}
         </button>
       </div>
@@ -54,9 +66,14 @@ export default function Navbar() {
           className="md:hidden glass border-t border-white/5"
         >
           <div className="flex flex-col gap-4 p-6">
-            {['Artifacts', 'Nexus Feed', 'Core', 'Connect'].map((item) => (
-              <a key={item} href="#" className="text-lg font-medium text-white/70 hover:text-nexus-cyan">
-                {item}
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-lg font-medium text-white/70 hover:text-nexus-cyan"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
               </a>
             ))}
             <button className="w-full py-3 rounded-xl bg-nexus-cyan text-nexus-dark font-bold">

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Activity, Radio, Signal, Cpu } from 'lucide-react';
+import { Activity, Radio, Signal } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const LOG_ENTRIES = [
@@ -37,7 +37,7 @@ export default function NodeStatus() {
   }, []);
 
   return (
-    <section className="py-24 px-6 border-t border-white/5 bg-black/20">
+    <section id="nexus-feed" className="py-24 px-6 border-t border-white/5 bg-black/20">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-8">
         
         {/* Node Telemetry */}

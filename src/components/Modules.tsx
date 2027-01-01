@@ -42,7 +42,7 @@ const MODULES = [
 
 export default function Modules() {
   return (
-    <section id="artifacts" className="py-32 px-6 bg-white/5 backdrop-blur-sm border-t border-white/5">
+    <section id="modules" className="py-32 px-6 bg-white/5 backdrop-blur-sm border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
           <div className="max-w-xl">

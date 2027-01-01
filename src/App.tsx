@@ -27,7 +27,7 @@ export default function App() {
         <Modules />
 
         {/* CTA Section */}
-        <section className="py-40 px-6 relative overflow-hidden">
+        <section id="connect" className="py-40 px-6 relative overflow-hidden">
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">READY TO LINK?</h2>
             <p className="text-white/50 text-lg mb-12 max-w-xl mx-auto">

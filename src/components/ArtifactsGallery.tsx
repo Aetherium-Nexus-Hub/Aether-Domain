@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Package, AlertTriangle, ExternalLink } from 'lucide-react';
+import { sanitizeProductHtml } from '../lib/sanitizeHtml';
 
 interface Product {
   id: string;
@@ -25,7 +26,7 @@ export default function ArtifactsGallery() {
         const data = await res.json();
         
         if (data.success) {
-          setProducts(data.products);
+          setProducts(Array.isArray(data.products) ? data.products : []);
         } else {
           setError(data.message);
         }
@@ -40,7 +41,7 @@ export default function ArtifactsGallery() {
   }, []);
 
   return (
-    <section id="artifacts-gallery" className="py-24 px-6 relative z-10">
+    <section id="artifacts" className="py-24 px-6 relative z-10">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
@@ -110,7 +111,7 @@ export default function ArtifactsGallery() {
                   {/* Clean up description and truncate */}
                   <div 
                     className="text-white/50 text-sm mb-6 flex-1 line-clamp-3 text-ellipsis"
-                    dangerouslySetInnerHTML={{ __html: product.description || 'No data stream available for this artifact.' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeProductHtml(product.description) }}
                   />
                   
                   <a 
