@@ -41,10 +41,11 @@ Website connector and landing hub for Aetherium Nexus. The React frontend includ
 | `npm run build` | Build the frontend and bundle `server.ts` to `dist/server.cjs` |
 | `npm start` | Serve the production build from `dist/` |
 | `npm run lint` | Type-check the app and the Cloudflare Worker |
+| `npm test` | Run API and HTML sanitizer tests |
 | `npm run preview` | Preview the Vite frontend only (no API routes) |
 | `npm run clean` | Remove `dist/` |
 
-There is no automated test suite in this repository.
+Pull requests run lint, build, and tests in GitHub Actions.
 
 ## Logic Forge commands
 

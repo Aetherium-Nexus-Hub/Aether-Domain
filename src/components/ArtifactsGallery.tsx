@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Package, AlertTriangle, ExternalLink } from 'lucide-react';
+import { sanitizeProductHtml } from '../lib/sanitizeHtml';
 
 interface Product {
   id: string;
@@ -110,7 +111,7 @@ export default function ArtifactsGallery() {
                   {/* Clean up description and truncate */}
                   <div 
                     className="text-white/50 text-sm mb-6 flex-1 line-clamp-3 text-ellipsis"
-                    dangerouslySetInnerHTML={{ __html: product.description || 'No data stream available for this artifact.' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeProductHtml(product.description) }}
                   />
                   
                   <a 

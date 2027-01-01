@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import express from 'express';
+import express, { type Express } from 'express';
 import * as path from 'path';
 
 // Match Vite's env loading: .env.local overrides .env, and existing process env wins.
@@ -14,9 +14,13 @@ function isProductionServer(): boolean {
   return path.basename(process.argv[1] ?? '') === 'server.cjs';
 }
 
-async function startServer() {
+function isDirectRun(): boolean {
+  const entry = process.argv[1] ? path.basename(process.argv[1]) : '';
+  return entry === 'server.ts' || entry === 'server.cjs';
+}
+
+export function createApiApp(): Express {
   const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
 
   // Middleware for JSON parsing
   app.use(express.json());
@@ -118,6 +122,13 @@ async function startServer() {
     res.status(404).json({ success: false, message: 'Not found' });
   });
 
+  return app;
+}
+
+export async function startServer() {
+  const app = createApiApp();
+  const PORT = Number(process.env.PORT) || 3000;
+
   // Vite Integration (for development and production static serving)
   if (!isProductionServer()) {
     const viteModule = await import('vite');
@@ -140,4 +151,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (isDirectRun()) {
+  startServer();
+}
