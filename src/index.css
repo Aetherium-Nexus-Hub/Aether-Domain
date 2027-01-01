@@ -46,3 +46,18 @@
 .bg-glow {
   box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
 }
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 6s ease infinite;
+}

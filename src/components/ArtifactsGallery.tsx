@@ -25,7 +25,7 @@ export default function ArtifactsGallery() {
         const data = await res.json();
         
         if (data.success) {
-          setProducts(data.products);
+          setProducts(Array.isArray(data.products) ? data.products : []);
         } else {
           setError(data.message);
         }
@@ -40,7 +40,7 @@ export default function ArtifactsGallery() {
   }, []);
 
   return (
-    <section id="artifacts-gallery" className="py-24 px-6 relative z-10">
+    <section id="artifacts" className="py-24 px-6 relative z-10">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>

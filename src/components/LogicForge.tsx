@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { Terminal as TerminalIcon, ShieldAlert, Cpu } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Terminal as TerminalIcon, Cpu } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 
 const BOOT_SEQUENCE = [
   "Status: Aether-Domain Anchor Detected.",
@@ -30,8 +30,13 @@ export default function LogicForge() {
   const [inputValue, setInputValue] = useState("");
   const [isBooting, setIsBooting] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const terminalBodyRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    // Reset so React Strict Mode remounts do not duplicate the boot sequence.
+    setLines([]);
+    setIsBooting(true);
     let currentLine = 0;
     const interval = setInterval(() => {
       if (currentLine < BOOT_SEQUENCE.length) {
@@ -46,6 +51,20 @@ export default function LogicForge() {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const terminalBody = terminalBodyRef.current;
+    if (terminalBody) {
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+  }, [lines, isBooting, syncing]);
+
+  useEffect(() => {
+    if (!isBooting) {
+      // Focus the prompt without yanking the page away from another section.
+      inputRef.current?.focus({ preventScroll: true });
+    }
+  }, [isBooting]);
 
   const handleCommand = async (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && inputValue.trim() !== '') {
@@ -141,7 +160,7 @@ export default function LogicForge() {
             </div>
 
             {/* Terminal Body */}
-            <div className="p-6 font-mono text-sm h-[400px] overflow-y-auto flex flex-col gap-2">
+            <div ref={terminalBodyRef} className="p-6 font-mono text-sm h-[400px] overflow-y-auto flex flex-col gap-2">
                 {lines.map((line, i) => (
                 <motion.div 
                     key={i}
@@ -164,6 +183,7 @@ export default function LogicForge() {
                     <div className="flex items-center gap-3">
                     <span className="text-nexus-cyan text-sm">admin@aether:~$</span>
                     <input 
+                        ref={inputRef}
                         type="text" 
                         className="flex-1 bg-transparent border-none outline-none text-white/90 font-mono placeholder:text-white/20 text-sm"
                         placeholder="Enter Protocol Directive..."
@@ -171,7 +191,6 @@ export default function LogicForge() {
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={handleCommand}
                         disabled={syncing}
-                        autoFocus
                     />
                     </div>
                     <div className="text-xs text-white/30 uppercase tracking-widest mt-2">

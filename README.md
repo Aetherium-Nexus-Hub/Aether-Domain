@@ -1,20 +1,73 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Aetherium Nexus (Aether-Domain)
 
-# Run and deploy your AI Studio app
+Website connector and landing hub for Aetherium Nexus. The React frontend includes the Logic Forge terminal, a Squarespace artifact gallery, and node status panels. Local development uses an Express server; Cloudflare Workers can serve the same `/api/*` routes in production.
 
-This contains everything you need to run your app locally.
+## Prerequisites
 
-View your app in AI Studio: https://ai.studio/apps/3cc0fe3b-1eb4-4450-b0f8-530e12745fb4
+- Node.js 20 or later
+- npm
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
+## Setup
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+
+   ```bash
+   npm install
+   ```
+
+2. Copy the example environment file and add your keys:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   - `SQUARESPACE_API_KEY`: required for `/api/squarespace/sync` and `/api/squarespace/products`
+   - `GEMINI_API_KEY`: listed for AI Studio compatibility; the current app does not call Gemini
+   - `APP_URL`: optional host URL used by AI Studio
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   The app listens on [http://localhost:3000](http://localhost:3000). Override the port with `PORT`.
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Express with Vite middleware |
+| `npm run build` | Build the frontend and bundle `server.ts` to `dist/server.cjs` |
+| `npm start` | Serve the production build from `dist/` |
+| `npm run lint` | Type-check the app and the Cloudflare Worker |
+| `npm run preview` | Preview the Vite frontend only (no API routes) |
+| `npm run clean` | Remove `dist/` |
+
+There is no automated test suite in this repository.
+
+## Logic Forge commands
+
+After the boot sequence finishes, the terminal accepts:
+
+- `sync` or `squarespace`: call the Squarespace inventory sync API
+- `integrate` or `challenge`: show the integration challenge
+- `1`: choose the API route
+- `2`: choose the iframe/redirect route
+
+## Cloudflare Workers
+
+The Worker in `worker/index.ts` serves `/api/*` and the built SPA from `dist/`.
+
+```bash
+npm run build
+npx wrangler deploy --dry-run
+```
+
+Set the Squarespace secret on the Worker before using the commerce routes:
+
+```bash
+npx wrangler secret put SQUARESPACE_API_KEY
+```
+
+Do not commit `.env.local`, `.dev.vars`, or other secret files.

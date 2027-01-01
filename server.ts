@@ -1,9 +1,22 @@
+import dotenv from 'dotenv';
 import express from 'express';
 import * as path from 'path';
 
+// Match Vite's env loading: .env.local overrides .env, and existing process env wins.
+dotenv.config({ path: '.env.local' });
+dotenv.config();
+
+function isProductionServer(): boolean {
+  if (process.env.NODE_ENV === 'production') {
+    return true;
+  }
+  // `npm start` runs the bundled file and should serve dist/, even if NODE_ENV is unset.
+  return path.basename(process.argv[1] ?? '') === 'server.cjs';
+}
+
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Middleware for JSON parsing
   app.use(express.json());
@@ -101,8 +114,12 @@ async function startServer() {
     }
   });
 
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ success: false, message: 'Not found' });
+  });
+
   // Vite Integration (for development and production static serving)
-  if (process.env.NODE_ENV !== 'production') {
+  if (!isProductionServer()) {
     const viteModule = await import('vite');
     const vite = await viteModule.createServer({
       server: { middlewareMode: true },
